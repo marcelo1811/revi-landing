@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="color-scheme:light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revi | CRM e marketing conversacional com IA para e-commerce</title>
+<meta name="description" content="A Revi lê o comportamento de cada cliente da loja, escolhe a próxima ação e dispara no WhatsApp, e-mail e SMS. Cada venda volta com a campanha que a gerou.">
+<meta name="color-scheme" content="light">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0E1530',
+          mute: '#4A5368',
+          revi: { DEFAULT: '#1B63FF', dark: '#1E3FCB', soft: '#EAF3FF' },
+          sale: { DEFAULT: '#15803D', soft: '#DCFCE7' }
+        },
+        fontFamily: { sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'] }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: linear-gradient(165deg,#F8F9FC 0%,#F2F7FE 35%,#E4F0FD 75%,#D6E8FC 100%); color: #0E1530; letter-spacing: -0.01em; }
+  .hl { background: linear-gradient(90deg,#1E3FCB 0%,#3F7CF2 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .title { letter-spacing: -0.045em; line-height: 1.04; font-weight: 600; }
+  .card { background: #fff; border-radius: 24px; box-shadow: 0 20px 50px rgba(30,107,255,.13); }
+  .glass { background: linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.45)); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 0 30px rgba(255,255,255,.5), 0 30px 60px rgba(30,107,255,.16); border-radius: 28px; }
+  .btn { background: linear-gradient(135deg,#1B63FF 0%,#3E95FF 100%); color:#fff; box-shadow: 0 12px 30px rgba(27,99,255,.35); transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(27,99,255,.45); }
+  .dark-band { background: linear-gradient(160deg,#0A1A3F 0%,#0B1D47 60%,#0A1838 100%); position: relative; overflow: hidden; }
+  .dark-band::before { content:""; position:absolute; right:-200px; top:-250px; width:800px; height:800px; background: radial-gradient(closest-side,#1B3A86,transparent); }
+  .hl-dark { background: linear-gradient(90deg,#DCE6FF 0%,#7FA4FF 50%,#4F86F7 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+  .chev { transition: transform .2s; }
+  :focus-visible { outline: 3px solid #1B63FF; outline-offset: 3px; border-radius: 8px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body class="font-sans antialiased">
+<a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg">Pular para o conteúdo</a>
+
+<!-- Header -->
+<header class="sticky top-0 z-40">
+  <div class="mx-auto max-w-6xl px-4 pt-3">
+    <nav aria-label="Principal" class="glass !rounded-full flex items-center justify-between px-5 py-2.5">
+      <a href="#inicio" class="flex items-center gap-2 font-extrabold text-xl tracking-tight text-revi-dark" aria-label="Revi, início">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1B63FF"/><path d="M10 23V9h7a4.5 4.5 0 0 1 1.6 8.7L22 23h-3.2l-3-4.9H13V23h-3Zm3-7.4h3.9a1.9 1.9 0 0 0 0-3.8H13v3.8Z" fill="#fff"/></svg>
+        Revi
+      </a>
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-mute">
+        <li><a class="hover:text-ink" href="#como-funciona">Como funciona</a></li>
+        <li><a class="hover:text-ink" href="#estrategias">Estratégias</a></li>
+        <li><a class="hover:text-ink" href="#diferenciais">Diferenciais</a></li>
+        <li><a class="hover:text-ink" href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#contato" class="btn rounded-full px-4 py-2 text-sm font-semibold">Agende uma demonstração</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- 1. Hero -->
+<section id="inicio" class="relative overflow-hidden">
+  <div class="absolute -top-40 -left-40 w-[900px] h-[900px] rounded-full pointer-events-none" style="background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))" aria-hidden="true"></div>
+  <div class="absolute top-20 right-0 w-[600px] h-[600px] rounded-full pointer-events-none" style="background:radial-gradient(closest-side,rgba(121,209,245,.45),rgba(121,209,245,0))" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-6xl px-4 py-16 md:py-24 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="text-sm font-medium text-ink mb-4">CRM e marketing conversacional com IA para e-commerce</p>
+      <h1 class="title text-5xl sm:text-6xl lg:text-7xl">Muito além do <span class="hl">inbox.</span></h1>
+      <p class="mt-6 text-lg sm:text-xl text-mute max-w-xl">A Revi lê o comportamento de cada cliente da sua loja, escolhe a próxima ação e dispara no <strong class="font-semibold text-ink">WhatsApp, e-mail e SMS</strong>. Cada venda volta com a campanha que a gerou.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="#contato" class="btn rounded-full px-7 py-4 font-semibold text-base">Agende uma demonstração</a>
+        <a href="#como-funciona" class="font-semibold text-revi-dark hover:underline">Ver como funciona →</a>
+      </div>
+    </div>
+
+    <!-- Visual do fluxo -->
+    <div class="relative" role="img" aria-label="Ilustração do fluxo: comportamento do cliente, decisão da Revi, disparo em três canais e venda atribuída à campanha">
+      <div class="glass p-6 sm:p-8">
+        <p class="text-xs font-bold uppercase tracking-[.16em] text-mute mb-5">Fluxo de exemplo</p>
+        <ol class="space-y-3">
+          <li class="card !rounded-2xl p-4 flex items-center gap-4">
+            <span class="h-11 w-11 shrink-0 rounded-xl bg-revi-soft grid place-items-center text-revi" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </span>
+            <div><p class="font-semibold">Cliente deixou o carrinho</p><p class="text-sm text-mute">Comportamento lido em tempo real</p></div>
+          </li>
+          <li class="flex justify-center text-revi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg></li>
+          <li class="card !rounded-2xl p-4 flex items-center gap-4">
+            <span class="h-11 w-11 shrink-0 rounded-xl bg-revi-soft grid place-items-center text-revi" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <div><p class="font-semibold">Revi escolhe a próxima ação</p><p class="text-sm text-mute">Playbook de recuperação</p></div>
+          </li>
+          <li class="flex justify-center text-revi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg></li>
+          <li class="card !rounded-2xl p-4">
+            <p class="font-semibold mb-2">Dispara no canal certo</p>
+            <div class="flex flex-wrap gap-2 text-sm font-semibold">
+              <span class="rounded-full bg-revi-soft text-revi-dark px-3 py-1">WhatsApp</span>
+              <span class="rounded-full bg-revi-soft text-revi-dark px-3 py-1">E-mail</span>
+              <span class="rounded-full bg-revi-soft text-revi-dark px-3 py-1">SMS</span>
+            </div>
+          </li>
+          <li class="flex justify-center text-sale" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg></li>
+          <li class="rounded-2xl p-4 flex items-center gap-4 bg-sale-soft border border-sale/30">
+            <span class="h-11 w-11 shrink-0 rounded-full bg-sale grid place-items-center text-white" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
+            </span>
+            <div><p class="font-semibold text-sale">Venda feita</p><p class="text-sm text-ink/70">Atribuída à campanha que a gerou</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Como funciona -->
+<section id="como-funciona" class="py-16 md:py-24" aria-labelledby="h-como">
+  <div class="mx-auto max-w-6xl px-4">
+    <p class="text-sm font-medium mb-3">Como funciona</p>
+    <h2 id="h-como" class="title text-4xl md:text-5xl max-w-3xl">Do pedido à receita atribuída, <span class="hl">em quatro passos.</span></h2>
+    <ol class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <li class="card p-6">
+        <span class="h-11 w-11 rounded-full grid place-items-center text-white font-extrabold" style="background:linear-gradient(135deg,#1A5BFF,#4FA9FF)" aria-hidden="true">1</span>
+        <h3 class="mt-5 text-xl font-semibold tracking-tight">Conecta</h3>
+        <p class="mt-2 text-mute">Conecta na plataforma da loja e puxa pedidos, clientes, produtos e carrinho em tempo real.</p>
+      </li>
+      <li class="card p-6">
+        <span class="h-11 w-11 rounded-full grid place-items-center text-white font-extrabold" style="background:linear-gradient(135deg,#1A5BFF,#4FA9FF)" aria-hidden="true">2</span>
+        <h3 class="mt-5 text-xl font-semibold tracking-tight">Entende</h3>
+        <p class="mt-2 text-mute">Entende cada cliente com segmentação RFM: recência, frequência e valor.</p>
+      </li>
+      <li class="card p-6">
+        <span class="h-11 w-11 rounded-full grid place-items-center text-white font-extrabold" style="background:linear-gradient(135deg,#1A5BFF,#4FA9FF)" aria-hidden="true">3</span>
+        <h3 class="mt-5 text-xl font-semibold tracking-tight">Decide</h3>
+        <p class="mt-2 text-mute">Decide a próxima ação de cada cliente com playbooks.</p>
+      </li>
+      <li class="card p-6">
+        <span class="h-11 w-11 rounded-full grid place-items-center text-white font-extrabold" style="background:linear-gradient(135deg,#1A5BFF,#4FA9FF)" aria-hidden="true">4</span>
+        <h3 class="mt-5 text-xl font-semibold tracking-tight">Dispara e atribui</h3>
+        <p class="mt-2 text-mute">Dispara no canal certo e atribui a venda à campanha que a gerou.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3. Estratégias -->
+<section id="estrategias" class="py-16 md:py-24" aria-labelledby="h-estrategias">
+  <div class="mx-auto max-w-6xl px-4">
+    <p class="text-sm font-medium mb-3">Exemplos de estratégias</p>
+    <h2 id="h-estrategias" class="title text-4xl md:text-5xl max-w-3xl">Playbooks para os momentos que <span class="hl">viram venda.</span></h2>
+
+    <div class="mt-12 grid lg:grid-cols-5 gap-8 items-start">
+      <ul class="lg:col-span-3 grid sm:grid-cols-2 gap-5">
+        <li class="card p-6">
+          <span class="h-11 w-11 rounded-xl bg-revi-soft text-revi grid place-items-center" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg></span>
+          <h3 class="mt-4 text-lg font-semibold tracking-tight">Carrinho abandonado</h3>
+          <p class="mt-1 text-mute">Lembra quem deixou itens para trás, no canal em que o cliente costuma responder.</p>
+        </li>
+        <li class="card p-6">
+          <span class="h-11 w-11 rounded-xl bg-revi-soft text-revi grid place-items-center" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3 class="mt-4 text-lg font-semibold tracking-tight">Cashback a expirar</h3>
+          <p class="mt-1 text-mute">Avisa antes de o saldo vencer e traz o cliente de volta para usar.</p>
+        </li>
+        <li class="card p-6">
+          <span class="h-11 w-11 rounded-xl bg-revi-soft text-revi grid place-items-center" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c1-4 3-6 6-7m0 0 7-7-1 7-6 0Zm0 0-2 5"/><path d="M14 10l6-6"/></svg></span>
+          <h3 class="mt-4 text-lg font-semibold tracking-tight">Lançamento antecipado</h3>
+          <p class="mt-1 text-mute">Dá acesso primeiro aos clientes campeões, antes de abrir para todo mundo.</p>
+        </li>
+        <li class="card p-6">
+          <span class="h-11 w-11 rounded-xl bg-revi-soft text-revi grid place-items-center" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></span>
+          <h3 class="mt-4 text-lg font-semibold tracking-tight">Reposição de produto</h3>
+          <p class="mt-1 text-mute">Chama o cliente na hora em que o produto costuma acabar.</p>
+        </li>
+        <li class="card p-6 sm:col-span-2">
+          <span class="h-11 w-11 rounded-xl bg-revi-soft text-revi grid place-items-center" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+          <h3 class="mt-4 text-lg font-semibold tracking-tight">Janela de troca</h3>
+          <p class="mt-1 text-mute">Acompanha o pós-compra dentro do prazo de troca e resolve antes de virar reclamação.</p>
+        </li>
+      </ul>
+
+      <!-- Mockup WhatsApp -->
+      <figure class="lg:col-span-2">
+        <div class="glass p-5">
+          <p class="inline-flex items-center gap-2 rounded-full bg-white border border-revi/30 px-3 py-1 text-xs font-bold uppercase tracking-[.12em] text-revi-dark">Loja de exemplo, dados fictícios</p>
+          <div class="mt-4 rounded-2xl overflow-hidden bg-white shadow-lg">
+            <div class="flex items-center gap-3 px-4 py-3 bg-revi-dark text-white">
+              <span class="h-9 w-9 rounded-full bg-white/20 grid place-items-center font-bold" aria-hidden="true">M</span>
+              <div><p class="font-semibold leading-tight">Moda Exemplo</p><p class="text-xs text-white/80">conta comercial</p></div>
+            </div>
+            <div class="p-4 space-y-3 text-sm" style="background:#EEF4FC" role="log" aria-label="Conversa de exemplo no WhatsApp">
+              <div class="max-w-[85%] rounded-[18px_18px_18px_6px] bg-white px-3.5 py-2.5 shadow-sm">
+                Oi, Cliente! Vimos que você deixou a Jaqueta Exemplo no carrinho. Ela ainda está reservada para você.
+                <span class="block text-[11px] text-mute mt-1">10:42</span>
+              </div>
+              <div class="max-w-[85%] rounded-[18px_18px_18px_6px] bg-white px-3.5 py-2.5 shadow-sm">
+                Finalize por aqui: <span class="text-revi font-bold">loja-exemplo/carrinho</span>
+                <span class="block text-[11px] text-mute mt-1">10:42</span>
+              </div>
+              <div class="max-w-[70%] ml-auto rounded-[18px_18px_6px_18px] bg-[#D7E8FF] px-3.5 py-2.5">
+                Quero sim! Tem no tamanho M?
+                <span class="block text-[11px] text-mute mt-1 text-right">10:44</span>
+              </div>
+              <div class="max-w-[85%] rounded-[18px_18px_18px_6px] bg-white px-3.5 py-2.5 shadow-sm">
+                Tem sim! Só concluir o pedido que já separamos.
+                <span class="block text-[11px] text-mute mt-1">10:44</span>
+              </div>
+              <div class="flex items-center gap-2 rounded-xl bg-sale-soft border border-sale/30 px-3 py-2 text-sale font-semibold">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+                Venda feita · atribuída à campanha "Carrinho abandonado"
+              </div>
+            </div>
+          </div>
+          <figcaption class="mt-3 text-xs text-mute">Conversa ilustrativa. Loja, produto e mensagens são fictícios.</figcaption>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Diferenciais -->
+<section id="diferenciais" class="dark-band py-16 md:py-24 text-white" aria-labelledby="h-dif">
+  <div class="relative mx-auto max-w-6xl px-4">
+    <p class="text-sm font-medium mb-3 text-[#CFE7FF]">Diferenciais</p>
+    <h2 id="h-dif" class="title text-4xl md:text-5xl max-w-3xl">Feita para crescer com a loja, <span class="hl-dark">sem prender você.</span></h2>
+    <ul class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <li class="rounded-3xl p-6 bg-white/10 border border-white/15">
+        <span class="h-11 w-11 rounded-xl bg-white/15 grid place-items-center text-[#9DBDFF]" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3 class="mt-4 text-lg font-semibold">WhatsApp API oficial da Meta</h3>
+        <p class="mt-1 text-white/75">Com número verificado, para falar com seus clientes com segurança.</p>
+      </li>
+      <li class="rounded-3xl p-6 bg-white/10 border border-white/15">
+        <span class="h-11 w-11 rounded-xl bg-white/15 grid place-items-center text-[#9DBDFF]" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <h3 class="mt-4 text-lg font-semibold">Atribuição de receita por campanha</h3>
+        <p class="mt-1 text-white/75">Cada pedido pago volta com a campanha que o gerou.</p>
+      </li>
+      <li class="rounded-3xl p-6 bg-white/10 border border-white/15">
+        <span class="h-11 w-11 rounded-xl bg-white/15 grid place-items-center text-[#9DBDFF]" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7M17.5 14v7"/></svg></span>
+        <h3 class="mt-4 text-lg font-semibold">Playbooks prontos</h3>
+        <p class="mt-1 text-white/75">Comece com estratégias já montadas e ajuste ao seu jeito.</p>
+      </li>
+      <li class="rounded-3xl p-6 bg-white/10 border border-white/15">
+        <span class="h-11 w-11 rounded-xl bg-white/15 grid place-items-center text-[#9DBDFF]" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+        <h3 class="mt-4 text-lg font-semibold">API aberta, webhooks e conector para o Claude</h3>
+        <p class="mt-1 text-white/75">Integre com o que você já usa e estenda quando precisar.</p>
+      </li>
+      <li class="rounded-3xl p-6 bg-white/10 border border-white/15 lg:col-span-2">
+        <span class="h-11 w-11 rounded-xl bg-white/15 grid place-items-center text-[#9DBDFF]" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <h3 class="mt-4 text-lg font-semibold">Dados e consentimento continuam do lojista</h3>
+        <p class="mt-1 text-white/75">Sua base é sua, e o consentimento define quem é abordado.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. FAQ -->
+<section id="faq" class="py-16 md:py-24" aria-labelledby="h-faq">
+  <div class="mx-auto max-w-3xl px-4">
+    <p class="text-sm font-medium mb-3">Perguntas frequentes</p>
+    <h2 id="h-faq" class="title text-4xl md:text-5xl">Dúvidas <span class="hl">comuns.</span></h2>
+    <div class="mt-10 space-y-3">
+      <details class="card group">
+        <summary class="flex items-center justify-between gap-4 p-5 font-semibold text-lg">Preciso trocar minha plataforma?
+          <svg class="chev shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B63FF" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="px-5 pb-5 text-mute">Não. A Revi conecta na plataforma que você usa. Se a sua plataforma ainda não estiver pronta, há API e webhooks.</p>
+      </details>
+      <details class="card group">
+        <summary class="flex items-center justify-between gap-4 p-5 font-semibold text-lg">A Revi substitui anúncio?
+          <svg class="chev shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B63FF" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="px-5 pb-5 text-mute">Não. O anúncio traz a primeira venda. A Revi trabalha da segunda venda em diante.</p>
+      </details>
+      <details class="card group">
+        <summary class="flex items-center justify-between gap-4 p-5 font-semibold text-lg">O WhatsApp é oficial?
+          <svg class="chev shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B63FF" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="px-5 pb-5 text-mute">Sim. Usamos a API oficial pela Meta.</p>
+      </details>
+      <details class="card group">
+        <summary class="flex items-center justify-between gap-4 p-5 font-semibold text-lg">Como sabem que a venda veio da campanha?
+          <svg class="chev shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B63FF" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="px-5 pb-5 text-mute">Cada pedido pago é atribuído à campanha que o gerou.</p>
+      </details>
+      <details class="card group">
+        <summary class="flex items-center justify-between gap-4 p-5 font-semibold text-lg">Preciso de time técnico?
+          <svg class="chev shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B63FF" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="px-5 pb-5 text-mute">Para usar, não. Para estender, há API, webhooks e conector para o Claude.</p>
+      </details>
+      <details class="card group">
+        <summary class="flex items-center justify-between gap-4 p-5 font-semibold text-lg">E os dados dos clientes?
+          <svg class="chev shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B63FF" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="px-5 pb-5 text-mute">Continuam seus. O consentimento governa quem é abordado.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CTA final -->
+<section id="contato" class="dark-band py-16 md:py-24 text-white" aria-labelledby="h-contato">
+  <div class="relative mx-auto max-w-5xl px-4 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <h2 id="h-contato" class="title text-4xl md:text-5xl">Veja a Revi <span class="hl-dark">na sua loja.</span></h2>
+      <p class="mt-5 text-lg text-white/80">Agende uma demonstração e veja como seus clientes, pedidos e carrinhos viram a próxima ação certa.</p>
+      <p class="mt-6 inline-block rounded-full border border-white/30 px-4 py-1.5 text-sm text-[#CFE7FF]">Contato a definir</p>
+    </div>
+    <form id="form-demo" class="rounded-3xl bg-white text-ink p-6 sm:p-8 space-y-4 shadow-2xl" aria-describedby="form-nota" novalidate>
+      <div>
+        <label for="nome" class="block text-sm font-semibold mb-1">Nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-revi">
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-semibold mb-1">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-revi">
+      </div>
+      <div>
+        <label for="loja" class="block text-sm font-semibold mb-1">Nome da loja</label>
+        <input id="loja" name="loja" type="text" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-revi">
+      </div>
+      <button type="submit" class="btn w-full rounded-full px-6 py-3.5 font-semibold">Agende uma demonstração</button>
+      <p id="form-nota" class="text-xs text-mute">Formulário fictício: nenhum dado é enviado nem armazenado.</p>
+      <p id="form-ok" role="status" class="text-sm font-semibold text-sale" hidden>Formulário de teste: contato a definir.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- 7. Rodapé -->
+<footer class="py-8">
+  <div class="mx-auto max-w-6xl px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-mute">
+    <p class="font-extrabold text-revi-dark text-lg">Revi</p>
+    <p><small>Página de teste</small></p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('form-demo').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('form-ok').hidden = false;
+  });
+</script>
+</body>
+</html>
